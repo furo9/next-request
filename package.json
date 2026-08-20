@@ -1,0 +1,71 @@
+{
+  "name": "@furo9/next-request",
+  "version": "0.1.0",
+  "description": "Typed Next.js route handlers, server actions, and validated cookies",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --sourcemap --clean --target es2022 --platform neutral --external next --external next/headers --external next/navigation --external next/server",
+    "pack:check": "pnpm pack --dry-run",
+    "prepack": "pnpm build",
+    "publish:changed": "node scripts/publish-if-version-changed.mjs",
+    "publish:changed:dry-run": "node scripts/publish-if-version-changed.mjs --dry-run",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "keywords": [
+    "nextjs",
+    "server-actions",
+    "route-handlers",
+    "cookies",
+    "zod",
+    "typescript"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/furo9/next-request.git"
+  },
+  "bugs": {
+    "url": "https://github.com/furo9/next-request/issues"
+  },
+  "homepage": "https://github.com/furo9/next-request#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
+  "dependencies": {
+    "date-fns": "^4.4.0"
+  },
+  "peerDependencies": {
+    "next": ">=16.2.7 <17",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.11",
+    "next": "16.3.0",
+    "tsup": "8.5.0",
+    "typescript": "5.9.2",
+    "vite": "6.1.0",
+    "vitest": "3.2.4",
+    "zod": "4.4.3"
+  },
+  "packageManager": "pnpm@11.9.0"
+}
